@@ -1,1090 +1,1074 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.2">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Focus & Wellness — Cleaning Schedule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-subtle: #efede7;
+      --text: #1f2421;
+      --text-muted: #5c6660;
+      --border: #e2dfd7;
+      --accent: #3d6b59;
+      --accent-soft: #e6efe9;
+      --sun: #c27829;
+      --sun-soft: #fbf2e4;
+      --danger: #b44c43;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(31, 36, 33, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .date-badge {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 500px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 6px 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-value span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.clean {
+      background: var(--accent);
+    }
+
+    .progress-fill.sun {
+      background: var(--sun);
+    }
+
+    /* Collapsible ADHD Tips */
+    details.tips-drawer {
+      background: var(--accent-soft);
+      border: 1px solid #d1e2d8;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+    }
+
+    details.tips-drawer summary {
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.tips-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.tips-drawer ul {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: var(--text);
+    }
+
+    details.tips-drawer li {
+      margin-bottom: 4px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 22px 0 10px;
+    }
+
+    .section-header:first-child {
+      margin-top: 0;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Task Cards */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .task-card.done {
+      border-color: #c7dcd0;
+      background: #fbfdfb;
+    }
+
+    .task-card.sun-card.done {
+      border-color: #ead3b0;
+      background: #fffcf7;
+    }
+
+    .task-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .task-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
+    .min-input {
+      width: 48px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 5px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      text-align: center;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .count-badge {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .sun-card .count-badge {
+      color: var(--sun);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .step-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .step-btn.plus {
+      background: var(--accent-soft);
+      border-color: #c7dcd0;
+      color: var(--accent);
+    }
+
+    .sun-card .step-btn.plus {
+      background: var(--sun-soft);
+      border-color: #ead3b0;
+      color: var(--sun);
+    }
+
+    .step-count {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Weekly Heatmap */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .day-bar-wrap {
+      width: 100%;
+      height: 54px;
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .day-bar {
+      width: 100%;
+      border-radius: 6px 6px 0 0;
+      transition: height 0.3s ease;
+    }
+
+    .day-bar.clean { background: var(--accent); }
+    .day-bar.sun { background: var(--sun); }
+
+    .day-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .day-mins {
+      font-size: 0.7rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Pomodoro */
+    .pomo-display {
+      font-size: 3rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -0.03em;
+      margin: 12px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pomo-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      opacity: 0.92;
+    }
+
+    /* Add Task Form */
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .text-input, select {
+      flex: 1;
+      min-width: 140px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .ref-grid { grid-template-columns: 1fr; }
+    }
+
+    .ref-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .ref-field input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
+    /* Footer Actions */
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn.danger {
+      color: var(--danger);
+      border-color: #ebd0cd;
+      background: #fdf6f5;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Daily Focus &amp; Wellness — Cleaning Schedule&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg: #f6f5f1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--surface: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--surface-subtle: #efede7;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text: #1f2421;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text-muted: #5c6660;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--border: #e2dfd7;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--accent: #3d6b59;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--accent-soft: #e6efe9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--sun: #c27829;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--sun-soft: #fbf2e4;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--danger: #b44c43;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--radius: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--shadow: 0 2px 10px rgba(31, 36, 33, 0.04);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 24px 16px 64px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>-webkit-font-smoothing: antialiased;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 720px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Header */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: flex-start;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.5rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: -0.02em;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.subtitle {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.date-badge {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.82rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Summary Cards */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.summary-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(2, 1fr);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 500px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.summary-grid {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stat-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: var(--shadow);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stat-label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.04em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stat-value {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.75rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 6px 0 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: -0.02em;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stat-value span {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.progress-track {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.progress-fill {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: width 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.progress-fill.clean {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--accent);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.progress-fill.sun {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--sun);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Collapsible ADHD Tips */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>details.tips-drawer {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--accent-soft);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #d1e2d8;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>details.tips-drawer summary {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--accent);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>list-style: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>details.tips-drawer summary::-webkit-details-marker {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>details.tips-drawer ul {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-left: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>details.tips-drawer li {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Tabs */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.tabs {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow-x: auto;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.tab-btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: inherit;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.86rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 9px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.2s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.tab-btn.active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.tab-panel {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.tab-panel.active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Section Headings */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: baseline;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 22px 0 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-header:first-child {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-sub {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Task Cards */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.task-list {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.task-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: border-color 0.2s ease, background-color 0.2s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.task-card.done {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: #c7dcd0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fbfdfb;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.task-card.sun-card.done {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: #ead3b0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fffcf7;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.task-info {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>min-width: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.task-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.94rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.task-meta {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 3px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.min-input {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 48px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 2px 5px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: inherit;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.78rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.count-badge {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--accent);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.sun-card .count-badge {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--sun);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Stepper */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.stepper {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 32px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 32px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.05rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.15s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-btn:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-btn.plus {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--accent-soft);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: #c7dcd0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--accent);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.sun-card .step-btn.plus {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--sun-soft);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: #ead3b0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--sun);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-count {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>min-width: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Weekly Heatmap */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: var(--radius);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: var(--shadow);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.week-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(7, 1fr);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.day-col {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.day-bar-wrap {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 54px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: flex-end;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.day-bar {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px 6px 0 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: height 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.day-bar.clean { background: var(--accent); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.day-bar.sun { background: var(--sun); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.day-label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.72rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.day-mins {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Pomodoro */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.pomo-display {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 3rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: -0.03em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 12px 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-variant-numeric: tabular-nums;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.pomo-controls {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 9px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: inherit;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.86rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.15s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--surface-subtle);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn.primary {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--accent);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: var(--accent);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn.primary:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.92;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Add Task Form */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.add-row {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.text-input, select {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>min-width: 140px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: inherit;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.86rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>textarea {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>min-height: 90px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 9px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: inherit;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.88rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>resize: vertical;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.ref-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(2, 1fr);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 500px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.ref-grid { grid-template-columns: 1fr; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.ref-field label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.76rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.ref-field input {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 7px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: inherit;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.86rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Footer Actions */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.footer-actions {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn.danger {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--danger);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: #ebd0cd;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fdf6f5;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.toast {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(-50%) translateY(20px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 10px 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pointer-events: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.25s ease;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 100;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.toast.show {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateX(-50%) translateY(0);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;Daily Focus &amp;amp; Wellness&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="subtitle"&gt;Track real minutes spent cleaning and getting sunlight — data saves automatically.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="date-badge" id="todayLabel"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Summary Metrics --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="summary-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-label"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;Cleaning Time Today&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="cleanGoalText"&gt;Goal: 45 min&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-value"&gt;&lt;span id="cleanMinsTotal" style="font-size:1.75rem;color:var(--text);font-weight:700;"&gt;0&lt;/span&gt; &lt;span&gt;min&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="progress-track"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="progress-fill clean" id="cleanBar" style="width: 0%"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-label"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;Puppy Sunlight Outside&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="sunGoalText"&gt;Goal: 60 min&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-value"&gt;&lt;span id="sunMinsTotal" style="font-size:1.75rem;color:var(--text);font-weight:700;"&gt;0&lt;/span&gt; &lt;span&gt;min&lt;/span&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="progress-track"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="progress-fill sun" id="sunBar" style="width: 0%"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Collapsible ADHD Tips --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;details class="tips-drawer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;summary&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;If today feels like too much&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;▼&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/summary&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;li&gt;Partial credit counts — half a task beats a perfect task avoided.&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;li&gt;Low-energy day? Pick just &lt;strong&gt;one&lt;/strong&gt; task from today’s list.&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;li&gt;Set a 10-minute timer. Stop when it rings — no guilt.&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;li&gt;Body doubling helps — put on a show, podcast, or call a friend while you clean.&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;li&gt;Skipped a day? Don’t double up — just pick back up on today’s tasks.&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/details&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Navigation Tabs --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tabs"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="tab-btn active" data-tab="today"&gt;Today&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="tab-btn" data-tab="weekly"&gt;Weekly &amp;amp; Sun&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="tab-btn" data-tab="deep"&gt;Monthly &amp;amp; Seasonal&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="tab-btn" data-tab="tools"&gt;Timer &amp;amp; Notes&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- TAB: TODAY --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="tab-panel active" id="tab-today"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="section-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-title"&gt;Puppy Walks &amp;amp; Sunlight&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="section-sub"&gt;Tap + to log each outing&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="task-list" id="list-sun"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="section-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-title"&gt;Daily Habits&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="section-sub"&gt;2–5 min each · stops mess before it builds&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="task-list" id="list-daily"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="section-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-title"&gt;Deep Clean / Bonus Tasks&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="section-sub"&gt;Longer tasks that make a huge difference&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="task-list" id="list-bonus"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card" style="margin-top:16px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat-label" style="margin-bottom:8px;"&gt;Add a Custom Task&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="add-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" id="newTaskTitle" class="text-input" placeholder="e.g. Clean microwave" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="number" id="newTaskMins" class="text-input" style="max-width:90px;" min="1" value="10" placeholder="Min" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;select id="newTaskCat" style="max-width:140px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="daily"&gt;Daily Habit&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="bonus"&gt;Bonus / Deep&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;option value="sun"&gt;Puppy / Sun&lt;/option&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn primary" id="addTaskBtn"&gt;Add&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- TAB: WEEKLY &amp; SUN --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="tab-panel" id="tab-weekly"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section-header" style="margin-top:0;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="section-title"&gt;Weekly Cleaning Minutes&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="section-sub" id="weekCleanSum"&gt;0 min total&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="week-grid" id="weekCleanChart"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section-header" style="margin-top:0;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="section-title"&gt;Weekly Puppy Sunlight Minutes&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="section-sub" id="weekSunSum"&gt;0 min total&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="week-grid" id="weekSunChart"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="section-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-title"&gt;Weekly Anchor Focus&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="section-sub"&gt;One main zone per day&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="task-list" id="list-weekly"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- TAB: MONTHLY &amp; SEASONAL --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="tab-panel" id="tab-deep"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="section-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-title"&gt;Monthly Rotation&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="section-sub"&gt;The forgotten spots — rotate one week at a time&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="task-list" id="list-monthly"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="section-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="section-title"&gt;Seasonal Tasks&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="section-sub"&gt;Every 3–6 months&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="task-list" id="list-seasonal"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- TAB: TIMER &amp; NOTES --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="tab-panel" id="tab-tools"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section-header" style="margin-top:0;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="section-title"&gt;Pomodoro Focus Timer&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="section-sub" id="pomoModeLabel"&gt;WORK&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pomo-display" id="pomoDisplay"&gt;25:00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pomo-controls"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn primary" id="pomoStartBtn"&gt;Start&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn" id="pomoPauseBtn"&gt;Pause&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn" id="pomoResetBtn"&gt;Reset&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn" id="pomoSwitchBtn"&gt;Switch Break (5m)&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section-header" style="margin-top:0;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="section-title"&gt;Here’s what I did today&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="section-sub"&gt;Extra tasks, wins, or anything not on the list&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;textarea id="winsLog" placeholder="Write down extra wins or notes for today..."&gt;&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section-header" style="margin-top:0;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="section-title"&gt;Fill in once — keep handy&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="ref-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="ref-field"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="refTrash"&gt;Trash pickup&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="refTrash" placeholder="e.g. Tuesdays 7 AM" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="ref-field"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="refRecycle"&gt;Recycling&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="refRecycle" placeholder="e.g. Every other Tuesday" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="ref-field"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="refFilter"&gt;HVAC Filter size&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="refFilter" placeholder="e.g. 20x25x1" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="ref-field"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="refDetergent"&gt;Detergent / Supplies&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="refDetergent" placeholder="e.g. Unscented pods" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="footer-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn" onclick="window.print()"&gt;Print / Export&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn danger" id="resetTodayBtn"&gt;Reset Today's Counts&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="toast" id="toast"&gt;Saved!&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = 'adhd_cleaning_wellness_v1';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const MON_FIRST = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>const DEFAULT_TASKS = [</p>
-<p class="p1"><span class="Apple-converted-space">      </span>// Puppy &amp; Sunlight</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'sun-am', title: 'Morning dog walk &amp; sunlight', cat: 'sun', mins: 30, note: 'Outdoor vitamin D + energy burn' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'sun-pm', title: 'Evening dog walk &amp; sunlight', cat: 'sun', mins: 30, note: 'Wind down outside' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'sun-potty', title: 'Quick patio / potty break outside', cat: 'sun', mins: 10, note: 'Bonus fresh air' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>// Daily Habits</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'd-dishes', title: 'Dishes / load or unload dishwasher', cat: 'daily', mins: 10, note: 'Keep sink clear' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'd-counters', title: 'Wipe kitchen counters &amp; stove', cat: 'daily', mins: 5, note: 'Quick reset after cooking' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'd-trash', title: 'Take out trash / recycling', cat: 'daily', mins: 3, note: 'Log each bag taken out' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'd-bed', title: 'Make bed &amp; open blinds', cat: 'daily', mins: 3, note: 'Instant room reset' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'd-tidy', title: '5-minute floor &amp; table pickup', cat: 'daily', mins: 5, note: 'Put away stray items' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'd-petbowl', title: 'Wash puppy water &amp; food bowls', cat: 'daily', mins: 4, note: 'Fresh water refill' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'd-laundry', title: 'One laundry step (wash / dry / fold)', cat: 'daily', mins: 10, note: 'Partial credit counts' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>// Deep Clean / Bonus</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'b-shower', title: 'Scrub shower / tub &amp; glass', cat: 'bonus', mins: 20, note: 'High-impact bathroom win' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'b-toilet', title: 'Clean toilet (bowl, seat, base)', cat: 'bonus', mins: 10, note: 'Quick sanitize' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'b-floors', title: 'Vacuum &amp; mop floors', cat: 'bonus', mins: 25, note: 'Huge difference with a puppy' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'b-mirror', title: 'Wipe bathroom sink, faucet &amp; mirror', cat: 'bonus', mins: 8, note: 'Sparkle reset' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'b-sheets', title: 'Wash &amp; change bed sheets', cat: 'bonus', mins: 15, note: 'Fresh sleep setup' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'b-fridge', title: 'Clear expired food from fridge', cat: 'bonus', mins: 10, note: 'Before grocery runs' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>// Weekly Anchors</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'w-mon', title: 'Mon: Kitchen deep reset', cat: 'weekly', mins: 20, note: 'Stovetop, sink scrub, microwave' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'w-tue', title: 'Tue: Bathroom reset', cat: 'weekly', mins: 25, note: 'Toilet, shower, mirror, bath mat' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'w-wed', title: 'Wed: Living room &amp; puppy gear', cat: 'weekly', mins: 15, note: 'Dust surfaces, wash dog toys/blanket' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'w-thu', title: 'Thu: Bedroom &amp; laundry catch-up', cat: 'weekly', mins: 20, note: 'Put away clothes, dust nightstand' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'w-fri', title: 'Fri: Floors &amp; trash day prep', cat: 'weekly', mins: 25, note: 'Vacuum + mop high-traffic zones' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'w-sat', title: 'Sat: Catch-up or rest day', cat: 'weekly', mins: 15, note: 'Tackle one leftover task' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'w-sun', title: 'Sun: Reset for the week', cat: 'weekly', mins: 20, note: 'Fresh sheets, clear counters' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>// Monthly Rotation</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'm-baseboards', title: 'Wipe baseboards &amp; door frames', cat: 'monthly', mins: 20, note: 'Forgotten dust magnet' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'm-vents', title: 'Vacuum air vents &amp; ceiling fans', cat: 'monthly', mins: 15, note: 'Better air quality' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'm-appliances', title: 'Clean dishwasher filter &amp; washer drum', cat: 'monthly', mins: 15, note: 'Prevents odors' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 'm-trashcan', title: 'Wash inside of trash can', cat: 'monthly', mins: 10, note: 'Spray and wipe dry' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>// Seasonal</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 's-hvac', title: 'Replace HVAC air filter', cat: 'seasonal', mins: 5, note: 'Every 3 months' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 's-windows', title: 'Wash interior windows &amp; tracks', cat: 'seasonal', mins: 30, note: 'More natural light' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 's-closet', title: 'Declutter closet / donate clothes', cat: 'seasonal', mins: 45, note: 'Twice a year' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>{ id: 's-mattress', title: 'Flip / rotate mattress &amp; vacuum', cat: 'seasonal', mins: 15, note: 'Every 3–6 months' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function getTodayKey() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const now = new Date();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return now.toISOString().split('T')[0];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function loadState() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (raw) return JSON.parse(raw);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>tasks: DEFAULT_TASKS,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>logs: {}, // { 'YYYY-MM-DD': { taskId: count } }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>wins: '',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>refs: { trash: '', recycle: '', filter: '', detergent: '' }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>};</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>let state = loadState();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (!state.tasks || !state.tasks.length) state.tasks = DEFAULT_TASKS;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function saveState() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(state));</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function showToast(msg) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const t = document.getElementById('toast');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>t.textContent = msg;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>t.classList.add('show');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>clearTimeout(showToast._timer);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast._timer = setTimeout(() =&gt; t.classList.remove('show'), 1800);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function getCount(dateKey, taskId) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return (state.logs[dateKey] &amp;&amp; state.logs[dateKey][taskId]) || 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function setCount(taskId, delta) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const today = getTodayKey();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!state.logs[today]) state.logs[today] = {};</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const next = Math.max(0, getCount(today, taskId) + delta);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.logs[today][taskId] = next;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderAll();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (delta &gt; 0) showToast('Logged! +' + (state.tasks.find(t =&gt; t.id === taskId)?.mins || 0) + ' min');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function updateTaskMins(taskId, newMins) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const t = state.tasks.find(x =&gt; x.id === taskId);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (t) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>t.mins = Math.max(1, parseInt(newMins, 10) || 1);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>saveState();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>renderSummary();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>renderWeeklyCharts();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function calcDayTotals(dateKey) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let cleanMins = 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let sunMins = 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.tasks.forEach(t =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const count = getCount(dateKey, t.id);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (count &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>if (t.cat === 'sun') sunMins += count * t.mins;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>else cleanMins += count * t.mins;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return { cleanMins, sunMins };</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderSummary() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const today = getTodayKey();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const { cleanMins, sunMins } = calcDayTotals(today);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('cleanMinsTotal').textContent = cleanMins;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('sunMinsTotal').textContent = sunMins;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('cleanBar').style.width = Math.min(100, (cleanMins / 45) * 100) + '%';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('sunBar').style.width = Math.min(100, (sunMins / 60) * 100) + '%';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderTaskList(cat, elId) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById(elId);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const today = getTodayKey();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const items = state.tasks.filter(t =&gt; t.cat === cat);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = items.map(t =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const count = getCount(today, t.id);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const totalMins = count * t.mins;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const isSun = cat === 'sun';</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="task-card ${isSun ? 'sun-card' : ''} ${count &gt; 0 ? 'done' : ''}"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="task-info"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="task-title"&gt;${t.title}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="task-meta"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;label&gt;Est: &lt;input class="min-input" type="number" min="1" value="${t.mins}" onchange="updateTaskMins('${t.id}', this.value)"&gt; min&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>${count &gt; 0 ? `&lt;span class="count-badge"&gt;${totalMins} min logged (${count}x)&lt;/span&gt;` : `&lt;span&gt;${t.note || ''}&lt;/span&gt;`}</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="stepper"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="step-btn" onclick="setCount('${t.id}', -1)" aria-label="Decrease"&gt;−&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="step-count"&gt;${count}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="step-btn plus" onclick="setCount('${t.id}', 1)" aria-label="Increase"&gt;+&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function getCurrentWeekDates() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const now = new Date();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const day = now.getDay(); // 0=Sun</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const diffToMon = day === 0 ? -6 : 1 - day;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const monday = new Date(now);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>monday.setDate(now.getDate() + diffToMon);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return MON_FIRST.map((label, i) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const d = new Date(monday);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>d.setDate(monday.getDate() + i);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return { label, key: d.toISOString().split('T')[0] };</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderWeeklyCharts() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const week = getCurrentWeekDates();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let totalClean = 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let totalSun = 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const rows = week.map(d =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const totals = calcDayTotals(d.key);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>totalClean += totals.cleanMins;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>totalSun += totals.sunMins;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return { ...d, ...totals };</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const maxClean = Math.max(45, ...rows.map(r =&gt; r.cleanMins));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const maxSun = Math.max(60, ...rows.map(r =&gt; r.sunMins));</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('weekCleanSum').textContent = `${totalClean} min total`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('weekSunSum').textContent = `${totalSun} min total`;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('weekCleanChart').innerHTML = rows.map(r =&gt; `</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="day-col"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="day-bar-wrap"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="day-bar clean" style="height:${Math.round((r.cleanMins / maxClean) * 100)}%"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="day-label"&gt;${r.label}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="day-mins"&gt;${r.cleanMins}m&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('weekSunChart').innerHTML = rows.map(r =&gt; `</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="day-col"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="day-bar-wrap"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="day-bar sun" style="height:${Math.round((r.sunMins / maxSun) * 100)}%"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="day-label"&gt;${r.label}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="day-mins"&gt;${r.sunMins}m&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderAll() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderSummary();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderTaskList('sun', 'list-sun');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderTaskList('daily', 'list-daily');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderTaskList('bonus', 'list-bonus');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderTaskList('weekly', 'list-weekly');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderTaskList('monthly', 'list-monthly');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderTaskList('seasonal', 'list-seasonal');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderWeeklyCharts();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Tabs</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.tab-btn').forEach(btn =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>btn.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.tab-btn').forEach(b =&gt; b.classList.remove('active'));</p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.tab-panel').forEach(p =&gt; p.classList.remove('active'));</p>
-<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.add('active');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('tab-' + btn.dataset.tab).classList.add('active');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Add Custom Task</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('addTaskBtn').addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const title = document.getElementById('newTaskTitle').value.trim();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const mins = Math.max(1, parseInt(document.getElementById('newTaskMins').value, 10) || 10);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const cat = document.getElementById('newTaskCat').value;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!title) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.tasks.push({ id: 'custom-' + Date.now(), title, cat, mins, note: 'Custom task' });</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('newTaskTitle').value = '';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderAll();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Task added');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Wins &amp; Reference fields</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const winsEl = document.getElementById('winsLog');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>winsEl.value = state.wins || '';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>winsEl.addEventListener('input', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.wins = winsEl.value;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>['Trash', 'Recycle', 'Filter', 'Detergent'].forEach(name =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const key = name.toLowerCase();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const el = document.getElementById('ref' + name);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>el.value = (state.refs &amp;&amp; state.refs[key]) || '';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>el.addEventListener('input', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (!state.refs) state.refs = {};</p>
-<p class="p1"><span class="Apple-converted-space">        </span>state.refs[key] = el.value;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>saveState();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Reset Today</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('resetTodayBtn').addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (confirm("Reset all of today's logged counts to 0?")) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>delete state.logs[getTodayKey()];</p>
-<p class="p1"><span class="Apple-converted-space">        </span>saveState();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>renderAll();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>showToast('Today reset');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Pomodoro Timer</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let pomoSeconds = 25 * 60;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let pomoIsBreak = false;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let pomoTimer = null;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function updatePomoUI() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const s = String(pomoSeconds % 60).padStart(2, '0');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('pomoDisplay').textContent = `${m}:${s}`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('pomoModeLabel').textContent = pomoIsBreak ? 'BREAK' : 'WORK';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('pomoSwitchBtn').textContent = pomoIsBreak ? 'Switch Work (25m)' : 'Switch Break (5m)';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('pomoStartBtn').addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (pomoTimer) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pomoTimer = setInterval(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (pomoSeconds &gt; 0) {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>pomoSeconds--;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>updatePomoUI();</p>
-<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>clearInterval(pomoTimer);</p>
-<p class="p1"><span class="Apple-converted-space">          </span>pomoTimer = null;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>showToast(pomoIsBreak ? 'Break done!' : 'Work session done!');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}, 1000);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('pomoPauseBtn').addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>clearInterval(pomoTimer);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pomoTimer = null;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('pomoResetBtn').addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>clearInterval(pomoTimer);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pomoTimer = null;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pomoSeconds = (pomoIsBreak ? 5 : 25) * 60;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>updatePomoUI();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('pomoSwitchBtn').addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>clearInterval(pomoTimer);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pomoTimer = null;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pomoIsBreak = !pomoIsBreak;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pomoSeconds = (pomoIsBreak ? 5 : 25) * 60;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>updatePomoUI();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Init</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const now = new Date();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('todayLabel').textContent = now.toLocaleDateString('en-US', {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>weekday: 'short', month: 'short', day: 'numeric'</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>renderAll();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>updatePomoUI();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Daily Focus &amp; Wellness</h1>
+        <p class="subtitle">Track real minutes spent cleaning and getting sunlight — data saves automatically.</p>
+      </div>
+      <div class="date-badge" id="todayLabel"></div>
+    </header>
+
+    <!-- Summary Metrics -->
+    <div class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">
+          <span>Cleaning Time Today</span>
+          <span id="cleanGoalText">Goal: 45 min</span>
+        </div>
+        <div class="stat-value"><span id="cleanMinsTotal" style="font-size:1.75rem;color:var(--text);font-weight:700;">0</span> <span>min</span></div>
+        <div class="progress-track">
+          <div class="progress-fill clean" id="cleanBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">
+          <span>Puppy Sunlight Outside</span>
+          <span id="sunGoalText">Goal: 60 min</span>
+        </div>
+        <div class="stat-value"><span id="sunMinsTotal" style="font-size:1.75rem;color:var(--text);font-weight:700;">0</span> <span>min</span></div>
+        <div class="progress-track">
+          <div class="progress-fill sun" id="sunBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible ADHD Tips -->
+    <details class="tips-drawer">
+      <summary>
+        <span>If today feels like too much</span>
+        <span>▼</span>
+      </summary>
+      <ul>
+        <li>Partial credit counts — half a task beats a perfect task avoided.</li>
+        <li>Low-energy day? Pick just <strong>one</strong> task from today’s list.</li>
+        <li>Set a 10-minute timer. Stop when it rings — no guilt.</li>
+        <li>Body doubling helps — put on a show, podcast, or call a friend while you clean.</li>
+        <li>Skipped a day? Don’t double up — just pick back up on today’s tasks.</li>
+      </ul>
+    </details>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="today">Today</button>
+      <button class="tab-btn" data-tab="weekly">Weekly &amp; Sun</button>
+      <button class="tab-btn" data-tab="deep">Monthly &amp; Seasonal</button>
+      <button class="tab-btn" data-tab="tools">Timer &amp; Notes</button>
+    </div>
+
+    <!-- TAB: TODAY -->
+    <section class="tab-panel active" id="tab-today">
+      <div class="section-header">
+        <h2 class="section-title">Puppy Walks &amp; Sunlight</h2>
+        <span class="section-sub">Tap + to log each outing</span>
+      </div>
+      <div class="task-list" id="list-sun"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Daily Habits</h2>
+        <span class="section-sub">2–5 min each · stops mess before it builds</span>
+      </div>
+      <div class="task-list" id="list-daily"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Deep Clean / Bonus Tasks</h2>
+        <span class="section-sub">Longer tasks that make a huge difference</span>
+      </div>
+      <div class="task-list" id="list-bonus"></div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="stat-label" style="margin-bottom:8px;">Add a Custom Task</div>
+        <div class="add-row">
+          <input type="text" id="newTaskTitle" class="text-input" placeholder="e.g. Clean microwave" />
+          <input type="number" id="newTaskMins" class="text-input" style="max-width:90px;" min="1" value="10" placeholder="Min" />
+          <select id="newTaskCat" style="max-width:140px;">
+            <option value="daily">Daily Habit</option>
+            <option value="bonus">Bonus / Deep</option>
+            <option value="sun">Puppy / Sun</option>
+          </select>
+          <button class="btn primary" id="addTaskBtn">Add</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: WEEKLY & SUN -->
+    <section class="tab-panel" id="tab-weekly">
+      <div class="card">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">Weekly Cleaning Minutes</h2>
+          <span class="section-sub" id="weekCleanSum">0 min total</span>
+        </div>
+        <div class="week-grid" id="weekCleanChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">Weekly Puppy Sunlight Minutes</h2>
+          <span class="section-sub" id="weekSunSum">0 min total</span>
+        </div>
+        <div class="week-grid" id="weekSunChart"></div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Weekly Anchor Focus</h2>
+        <span class="section-sub">One main zone per day</span>
+      </div>
+      <div class="task-list" id="list-weekly"></div>
+    </section>
+
+    <!-- TAB: MONTHLY & SEASONAL -->
+    <section class="tab-panel" id="tab-deep">
+      <div class="section-header">
+        <h2 class="section-title">Monthly Rotation</h2>
+        <span class="section-sub">The forgotten spots — rotate one week at a time</span>
+      </div>
+      <div class="task-list" id="list-monthly"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Seasonal Tasks</h2>
+        <span class="section-sub">Every 3–6 months</span>
+      </div>
+      <div class="task-list" id="list-seasonal"></div>
+    </section>
+
+    <!-- TAB: TIMER & NOTES -->
+    <section class="tab-panel" id="tab-tools">
+      <div class="card">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">Pomodoro Focus Timer</h2>
+          <span class="section-sub" id="pomoModeLabel">WORK</span>
+        </div>
+        <div class="pomo-display" id="pomoDisplay">25:00</div>
+        <div class="pomo-controls">
+          <button class="btn primary" id="pomoStartBtn">Start</button>
+          <button class="btn" id="pomoPauseBtn">Pause</button>
+          <button class="btn" id="pomoResetBtn">Reset</button>
+          <button class="btn" id="pomoSwitchBtn">Switch Break (5m)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">Here’s what I did today</h2>
+          <span class="section-sub">Extra tasks, wins, or anything not on the list</span>
+        </div>
+        <textarea id="winsLog" placeholder="Write down extra wins or notes for today..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">Fill in once — keep handy</h2>
+        </div>
+        <div class="ref-grid">
+          <div class="ref-field">
+            <label for="refTrash">Trash pickup</label>
+            <input type="text" id="refTrash" placeholder="e.g. Tuesdays 7 AM" />
+          </div>
+          <div class="ref-field">
+            <label for="refRecycle">Recycling</label>
+            <input type="text" id="refRecycle" placeholder="e.g. Every other Tuesday" />
+          </div>
+          <div class="ref-field">
+            <label for="refFilter">HVAC Filter size</label>
+            <input type="text" id="refFilter" placeholder="e.g. 20x25x1" />
+          </div>
+          <div class="ref-field">
+            <label for="refDetergent">Detergent / Supplies</label>
+            <input type="text" id="refDetergent" placeholder="e.g. Unscented pods" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <button class="btn" onclick="window.print()">Print / Export</button>
+      <button class="btn danger" id="resetTodayBtn">Reset Today's Counts</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    const STORAGE_KEY = 'adhd_cleaning_wellness_v1';
+    const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MON_FIRST = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+    const DEFAULT_TASKS = [
+      // Puppy & Sunlight
+      { id: 'sun-am', title: 'Morning dog walk & sunlight', cat: 'sun', mins: 30, note: 'Outdoor vitamin D + energy burn' },
+      { id: 'sun-pm', title: 'Evening dog walk & sunlight', cat: 'sun', mins: 30, note: 'Wind down outside' },
+      { id: 'sun-potty', title: 'Quick patio / potty break outside', cat: 'sun', mins: 10, note: 'Bonus fresh air' },
+      // Daily Habits
+      { id: 'd-dishes', title: 'Dishes / load or unload dishwasher', cat: 'daily', mins: 10, note: 'Keep sink clear' },
+      { id: 'd-counters', title: 'Wipe kitchen counters & stove', cat: 'daily', mins: 5, note: 'Quick reset after cooking' },
+      { id: 'd-trash', title: 'Take out trash / recycling', cat: 'daily', mins: 3, note: 'Log each bag taken out' },
+      { id: 'd-bed', title: 'Make bed & open blinds', cat: 'daily', mins: 3, note: 'Instant room reset' },
+      { id: 'd-tidy', title: '5-minute floor & table pickup', cat: 'daily', mins: 5, note: 'Put away stray items' },
+      { id: 'd-petbowl', title: 'Wash puppy water & food bowls', cat: 'daily', mins: 4, note: 'Fresh water refill' },
+      { id: 'd-laundry', title: 'One laundry step (wash / dry / fold)', cat: 'daily', mins: 10, note: 'Partial credit counts' },
+      // Deep Clean / Bonus
+      { id: 'b-shower', title: 'Scrub shower / tub & glass', cat: 'bonus', mins: 20, note: 'High-impact bathroom win' },
+      { id: 'b-toilet', title: 'Clean toilet (bowl, seat, base)', cat: 'bonus', mins: 10, note: 'Quick sanitize' },
+      { id: 'b-floors', title: 'Vacuum & mop floors', cat: 'bonus', mins: 25, note: 'Huge difference with a puppy' },
+      { id: 'b-mirror', title: 'Wipe bathroom sink, faucet & mirror', cat: 'bonus', mins: 8, note: 'Sparkle reset' },
+      { id: 'b-sheets', title: 'Wash & change bed sheets', cat: 'bonus', mins: 15, note: 'Fresh sleep setup' },
+      { id: 'b-fridge', title: 'Clear expired food from fridge', cat: 'bonus', mins: 10, note: 'Before grocery runs' },
+      // Weekly Anchors
+      { id: 'w-mon', title: 'Mon: Kitchen deep reset', cat: 'weekly', mins: 20, note: 'Stovetop, sink scrub, microwave' },
+      { id: 'w-tue', title: 'Tue: Bathroom reset', cat: 'weekly', mins: 25, note: 'Toilet, shower, mirror, bath mat' },
+      { id: 'w-wed', title: 'Wed: Living room & puppy gear', cat: 'weekly', mins: 15, note: 'Dust surfaces, wash dog toys/blanket' },
+      { id: 'w-thu', title: 'Thu: Bedroom & laundry catch-up', cat: 'weekly', mins: 20, note: 'Put away clothes, dust nightstand' },
+      { id: 'w-fri', title: 'Fri: Floors & trash day prep', cat: 'weekly', mins: 25, note: 'Vacuum + mop high-traffic zones' },
+      { id: 'w-sat', title: 'Sat: Catch-up or rest day', cat: 'weekly', mins: 15, note: 'Tackle one leftover task' },
+      { id: 'w-sun', title: 'Sun: Reset for the week', cat: 'weekly', mins: 20, note: 'Fresh sheets, clear counters' },
+      // Monthly Rotation
+      { id: 'm-baseboards', title: 'Wipe baseboards & door frames', cat: 'monthly', mins: 20, note: 'Forgotten dust magnet' },
+      { id: 'm-vents', title: 'Vacuum air vents & ceiling fans', cat: 'monthly', mins: 15, note: 'Better air quality' },
+      { id: 'm-appliances', title: 'Clean dishwasher filter & washer drum', cat: 'monthly', mins: 15, note: 'Prevents odors' },
+      { id: 'm-trashcan', title: 'Wash inside of trash can', cat: 'monthly', mins: 10, note: 'Spray and wipe dry' },
+      // Seasonal
+      { id: 's-hvac', title: 'Replace HVAC air filter', cat: 'seasonal', mins: 5, note: 'Every 3 months' },
+      { id: 's-windows', title: 'Wash interior windows & tracks', cat: 'seasonal', mins: 30, note: 'More natural light' },
+      { id: 's-closet', title: 'Declutter closet / donate clothes', cat: 'seasonal', mins: 45, note: 'Twice a year' },
+      { id: 's-mattress', title: 'Flip / rotate mattress & vacuum', cat: 'seasonal', mins: 15, note: 'Every 3–6 months' }
+    ];
+
+    function getTodayKey() {
+      const now = new Date();
+      return now.toISOString().split('T')[0];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        tasks: DEFAULT_TASKS,
+        logs: {}, // { 'YYYY-MM-DD': { taskId: count } }
+        wins: '',
+        refs: { trash: '', recycle: '', filter: '', detergent: '' }
+      };
+    }
+
+    let state = loadState();
+    if (!state.tasks || !state.tasks.length) state.tasks = DEFAULT_TASKS;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function getCount(dateKey, taskId) {
+      return (state.logs[dateKey] && state.logs[dateKey][taskId]) || 0;
+    }
+
+    function setCount(taskId, delta) {
+      const today = getTodayKey();
+      if (!state.logs[today]) state.logs[today] = {};
+      const next = Math.max(0, getCount(today, taskId) + delta);
+      state.logs[today][taskId] = next;
+      saveState();
+      renderAll();
+      if (delta > 0) showToast('Logged! +' + (state.tasks.find(t => t.id === taskId)?.mins || 0) + ' min');
+    }
+
+    function updateTaskMins(taskId, newMins) {
+      const t = state.tasks.find(x => x.id === taskId);
+      if (t) {
+        t.mins = Math.max(1, parseInt(newMins, 10) || 1);
+        saveState();
+        renderSummary();
+        renderWeeklyCharts();
+      }
+    }
+
+    function calcDayTotals(dateKey) {
+      let cleanMins = 0;
+      let sunMins = 0;
+      state.tasks.forEach(t => {
+        const count = getCount(dateKey, t.id);
+        if (count > 0) {
+          if (t.cat === 'sun') sunMins += count * t.mins;
+          else cleanMins += count * t.mins;
+        }
+      });
+      return { cleanMins, sunMins };
+    }
+
+    function renderSummary() {
+      const today = getTodayKey();
+      const { cleanMins, sunMins } = calcDayTotals(today);
+      document.getElementById('cleanMinsTotal').textContent = cleanMins;
+      document.getElementById('sunMinsTotal').textContent = sunMins;
+      document.getElementById('cleanBar').style.width = Math.min(100, (cleanMins / 45) * 100) + '%';
+      document.getElementById('sunBar').style.width = Math.min(100, (sunMins / 60) * 100) + '%';
+    }
+
+    function renderTaskList(cat, elId) {
+      const container = document.getElementById(elId);
+      const today = getTodayKey();
+      const items = state.tasks.filter(t => t.cat === cat);
+      container.innerHTML = items.map(t => {
+        const count = getCount(today, t.id);
+        const totalMins = count * t.mins;
+        const isSun = cat === 'sun';
+        return `
+          <div class="task-card ${isSun ? 'sun-card' : ''} ${count > 0 ? 'done' : ''}">
+            <div class="task-info">
+              <div class="task-title">${t.title}</div>
+              <div class="task-meta">
+                <label>Est: <input class="min-input" type="number" min="1" value="${t.mins}" onchange="updateTaskMins('${t.id}', this.value)"> min</label>
+                ${count > 0 ? `<span class="count-badge">${totalMins} min logged (${count}x)</span>` : `<span>${t.note || ''}</span>`}
+              </div>
+            </div>
+            <div class="stepper">
+              <button class="step-btn" onclick="setCount('${t.id}', -1)" aria-label="Decrease">−</button>
+              <div class="step-count">${count}</div>
+              <button class="step-btn plus" onclick="setCount('${t.id}', 1)" aria-label="Increase">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getCurrentWeekDates() {
+      const now = new Date();
+      const day = now.getDay(); // 0=Sun
+      const diffToMon = day === 0 ? -6 : 1 - day;
+      const monday = new Date(now);
+      monday.setDate(now.getDate() + diffToMon);
+      return MON_FIRST.map((label, i) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        return { label, key: d.toISOString().split('T')[0] };
+      });
+    }
+
+    function renderWeeklyCharts() {
+      const week = getCurrentWeekDates();
+      let totalClean = 0;
+      let totalSun = 0;
+      const rows = week.map(d => {
+        const totals = calcDayTotals(d.key);
+        totalClean += totals.cleanMins;
+        totalSun += totals.sunMins;
+        return { ...d, ...totals };
+      });
+
+      const maxClean = Math.max(45, ...rows.map(r => r.cleanMins));
+      const maxSun = Math.max(60, ...rows.map(r => r.sunMins));
+
+      document.getElementById('weekCleanSum').textContent = `${totalClean} min total`;
+      document.getElementById('weekSunSum').textContent = `${totalSun} min total`;
+
+      document.getElementById('weekCleanChart').innerHTML = rows.map(r => `
+        <div class="day-col">
+          <div class="day-bar-wrap">
+            <div class="day-bar clean" style="height:${Math.round((r.cleanMins / maxClean) * 100)}%"></div>
+          </div>
+          <div class="day-label">${r.label}</div>
+          <div class="day-mins">${r.cleanMins}m</div>
+        </div>
+      `).join('');
+
+      document.getElementById('weekSunChart').innerHTML = rows.map(r => `
+        <div class="day-col">
+          <div class="day-bar-wrap">
+            <div class="day-bar sun" style="height:${Math.round((r.sunMins / maxSun) * 100)}%"></div>
+          </div>
+          <div class="day-label">${r.label}</div>
+          <div class="day-mins">${r.sunMins}m</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderTaskList('sun', 'list-sun');
+      renderTaskList('daily', 'list-daily');
+      renderTaskList('bonus', 'list-bonus');
+      renderTaskList('weekly', 'list-weekly');
+      renderTaskList('monthly', 'list-monthly');
+      renderTaskList('seasonal', 'list-seasonal');
+      renderWeeklyCharts();
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Add Custom Task
+    document.getElementById('addTaskBtn').addEventListener('click', () => {
+      const title = document.getElementById('newTaskTitle').value.trim();
+      const mins = Math.max(1, parseInt(document.getElementById('newTaskMins').value, 10) || 10);
+      const cat = document.getElementById('newTaskCat').value;
+      if (!title) return;
+      state.tasks.push({ id: 'custom-' + Date.now(), title, cat, mins, note: 'Custom task' });
+      saveState();
+      document.getElementById('newTaskTitle').value = '';
+      renderAll();
+      showToast('Task added');
+    });
+
+    // Wins & Reference fields
+    const winsEl = document.getElementById('winsLog');
+    winsEl.value = state.wins || '';
+    winsEl.addEventListener('input', () => {
+      state.wins = winsEl.value;
+      saveState();
+    });
+
+    ['Trash', 'Recycle', 'Filter', 'Detergent'].forEach(name => {
+      const key = name.toLowerCase();
+      const el = document.getElementById('ref' + name);
+      el.value = (state.refs && state.refs[key]) || '';
+      el.addEventListener('input', () => {
+        if (!state.refs) state.refs = {};
+        state.refs[key] = el.value;
+        saveState();
+      });
+    });
+
+    // Reset Today
+    document.getElementById('resetTodayBtn').addEventListener('click', () => {
+      if (confirm("Reset all of today's logged counts to 0?")) {
+        delete state.logs[getTodayKey()];
+        saveState();
+        renderAll();
+        showToast('Today reset');
+      }
+    });
+
+    // Pomodoro Timer
+    let pomoSeconds = 25 * 60;
+    let pomoIsBreak = false;
+    let pomoTimer = null;
+
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      document.getElementById('pomoDisplay').textContent = `${m}:${s}`;
+      document.getElementById('pomoModeLabel').textContent = pomoIsBreak ? 'BREAK' : 'WORK';
+      document.getElementById('pomoSwitchBtn').textContent = pomoIsBreak ? 'Switch Work (25m)' : 'Switch Break (5m)';
+    }
+
+    document.getElementById('pomoStartBtn').addEventListener('click', () => {
+      if (pomoTimer) return;
+      pomoTimer = setInterval(() => {
+        if (pomoSeconds > 0) {
+          pomoSeconds--;
+          updatePomoUI();
+        } else {
+          clearInterval(pomoTimer);
+          pomoTimer = null;
+          showToast(pomoIsBreak ? 'Break done!' : 'Work session done!');
+        }
+      }, 1000);
+    });
+
+    document.getElementById('pomoPauseBtn').addEventListener('click', () => {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+    });
+
+    document.getElementById('pomoResetBtn').addEventListener('click', () => {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      pomoSeconds = (pomoIsBreak ? 5 : 25) * 60;
+      updatePomoUI();
+    });
+
+    document.getElementById('pomoSwitchBtn').addEventListener('click', () => {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      pomoIsBreak = !pomoIsBreak;
+      pomoSeconds = (pomoIsBreak ? 5 : 25) * 60;
+      updatePomoUI();
+    });
+
+    // Init
+    const now = new Date();
+    document.getElementById('todayLabel').textContent = now.toLocaleDateString('en-US', {
+      weekday: 'short', month: 'short', day: 'numeric'
+    });
+    renderAll();
+    updatePomoUI();
+  </script>
 </body>
 </html>
