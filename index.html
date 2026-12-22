@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Focus & Wellness — Cleaning Schedule</title>
+  <title>Daily Focus &amp; Wellness — Cleaning Schedule</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f5f1;
-      --surface: #ffffff;
-      --surface-subtle: #efede7;
-      --text: #1f2421;
-      --text-muted: #5c6660;
-      --border: #e2dfd7;
-      --accent: #3d6b59;
-      --accent-soft: #e6efe9;
-      --sun: #c27829;
-      --sun-soft: #fbf2e4;
-      --danger: #b44c43;
+      /* Chicago Bears Dark Mode Palette */
+      --bg: #0b162a;
+      --surface: #12213c;
+      --surface-subtle: #1a2d4f;
+      --text: #f3f5f8;
+      --text-muted: #9fb0c9;
+      --border: #253b61;
+      --accent: #e6511b;
+      --accent-soft: rgba(230, 81, 27, 0.16);
+      --sun: #f28c28;
+      --sun-soft: rgba(242, 140, 40, 0.16);
+      --danger: #ff7b72;
       --radius: 14px;
-      --shadow: 0 2px 10px rgba(31, 36, 33, 0.04);
+      --shadow: 0 6px 20px rgba(3, 8, 18, 0.35);
     }
 
     * {
@@ -32,10 +33,11 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
+      background: radial-gradient(circle at top right, #172a4d 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.5;
       padding: 24px 16px 64px;
+      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -52,6 +54,8 @@
       align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 14px;
     }
 
     h1 {
@@ -68,8 +72,8 @@
 
     .date-badge {
       font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--sun);
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 6px 12px;
@@ -147,7 +151,7 @@
     /* Collapsible ADHD Tips */
     details.tips-drawer {
       background: var(--accent-soft);
-      border: 1px solid #d1e2d8;
+      border: 1px solid rgba(230, 81, 27, 0.42);
       border-radius: var(--radius);
       padding: 12px 16px;
       margin-bottom: 20px;
@@ -156,7 +160,7 @@
 
     details.tips-drawer summary {
       font-weight: 600;
-      color: var(--accent);
+      color: var(--sun);
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -183,6 +187,7 @@
       display: flex;
       gap: 6px;
       background: var(--surface-subtle);
+      border: 1px solid var(--border);
       padding: 4px;
       border-radius: 12px;
       margin-bottom: 20px;
@@ -205,9 +210,9 @@
     }
 
     .tab-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(230, 81, 27, 0.35);
     }
 
     .tab-panel {
@@ -256,22 +261,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .task-card.done {
-      border-color: #c7dcd0;
-      background: #fbfdfb;
+      border-color: var(--accent);
+      background: #162849;
     }
 
     .task-card.sun-card.done {
-      border-color: #ead3b0;
-      background: #fffcf7;
+      border-color: var(--sun);
+      background: #1c2942;
     }
 
     .task-info {
       flex: 1;
-      min-width: 0;
+      min-width: 210px;
     }
 
     .task-title {
@@ -286,12 +292,12 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 3px;
+      margin-top: 4px;
       flex-wrap: wrap;
     }
 
     .min-input {
-      width: 48px;
+      width: 54px;
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 2px 5px;
@@ -299,7 +305,7 @@
       font-size: 0.78rem;
       text-align: center;
       color: var(--text);
-      background: var(--bg);
+      background: var(--surface-subtle);
     }
 
     .count-badge {
@@ -311,22 +317,65 @@
       color: var(--sun);
     }
 
-    /* Stepper */
-    .stepper {
+    /* Controls */
+    .controls-group {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .log-custom-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .log-mins-input {
+      width: 56px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      text-align: center;
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+
+    .log-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .log-btn:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .step-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-subtle);
       color: var(--text);
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
@@ -336,26 +385,26 @@
     }
 
     .step-btn:hover {
-      background: var(--surface-subtle);
+      background: #233b66;
     }
 
     .step-btn.plus {
       background: var(--accent-soft);
-      border-color: #c7dcd0;
+      border-color: rgba(230, 81, 27, 0.5);
       color: var(--accent);
     }
 
     .sun-card .step-btn.plus {
       background: var(--sun-soft);
-      border-color: #ead3b0;
+      border-color: rgba(242, 140, 40, 0.5);
       color: var(--sun);
     }
 
     .step-count {
-      min-width: 24px;
+      min-width: 22px;
       text-align: center;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     /* Weekly Heatmap */
@@ -434,7 +483,7 @@
 
     .btn {
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-subtle);
       color: var(--text);
       padding: 8px 16px;
       border-radius: 9px;
@@ -446,7 +495,7 @@
     }
 
     .btn:hover {
-      background: var(--surface-subtle);
+      background: #233b66;
     }
 
     .btn.primary {
@@ -471,7 +520,7 @@
       flex: 1;
       min-width: 140px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-subtle);
       color: var(--text);
       padding: 8px 10px;
       border-radius: 8px;
@@ -483,7 +532,7 @@
       width: 100%;
       min-height: 90px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-subtle);
       color: var(--text);
       padding: 10px 12px;
       border-radius: 9px;
@@ -513,7 +562,7 @@
     .ref-field input {
       width: 100%;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-subtle);
       color: var(--text);
       padding: 7px 10px;
       border-radius: 8px;
@@ -533,8 +582,8 @@
 
     .btn.danger {
       color: var(--danger);
-      border-color: #ebd0cd;
-      background: #fdf6f5;
+      border-color: rgba(255, 123, 114, 0.4);
+      background: rgba(255, 123, 114, 0.12);
     }
 
     .toast {
@@ -542,12 +591,12 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: var(--text);
+      background: var(--accent);
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
@@ -565,7 +614,7 @@
     <header>
       <div>
         <h1>Daily Focus &amp; Wellness</h1>
-        <p class="subtitle">Track real minutes spent cleaning and getting sunlight — data saves automatically.</p>
+        <p class="subtitle">Cumulative minutes &amp; sunlight tracker — dark mode, data saves automatically.</p>
       </div>
       <div class="date-badge" id="todayLabel"></div>
     </header>
@@ -575,7 +624,7 @@
       <div class="stat-card">
         <div class="stat-label">
           <span>Cleaning Time Today</span>
-          <span id="cleanGoalText">Goal: 45 min</span>
+          <span id="cleanGoalText">Goal: 60 min</span>
         </div>
         <div class="stat-value"><span id="cleanMinsTotal" style="font-size:1.75rem;color:var(--text);font-weight:700;">0</span> <span>min</span></div>
         <div class="progress-track">
@@ -586,7 +635,7 @@
       <div class="stat-card">
         <div class="stat-label">
           <span>Puppy Sunlight Outside</span>
-          <span id="sunGoalText">Goal: 60 min</span>
+          <span id="sunGoalText">Goal: 15 min</span>
         </div>
         <div class="stat-value"><span id="sunMinsTotal" style="font-size:1.75rem;color:var(--text);font-weight:700;">0</span> <span>min</span></div>
         <div class="progress-track">
@@ -602,7 +651,7 @@
         <span>▼</span>
       </summary>
       <ul>
-        <li>Partial credit counts — half a task beats a perfect task avoided.</li>
+        <li>Partial credit counts — 5 minutes of laundry plus 10 more is still 15 real minutes.</li>
         <li>Low-energy day? Pick just <strong>one</strong> task from today’s list.</li>
         <li>Set a 10-minute timer. Stop when it rings — no guilt.</li>
         <li>Body doubling helps — put on a show, podcast, or call a friend while you clean.</li>
@@ -622,13 +671,13 @@
     <section class="tab-panel active" id="tab-today">
       <div class="section-header">
         <h2 class="section-title">Puppy Walks &amp; Sunlight</h2>
-        <span class="section-sub">Tap + to log each outing</span>
+        <span class="section-sub">Log exact minutes or tap +</span>
       </div>
       <div class="task-list" id="list-sun"></div>
 
       <div class="section-header">
         <h2 class="section-title">Daily Habits</h2>
-        <span class="section-sub">2–5 min each · stops mess before it builds</span>
+        <span class="section-sub">Cumulative minutes · e.g. 5 min + 10 min = 15 min</span>
       </div>
       <div class="task-list" id="list-daily"></div>
 
@@ -744,22 +793,23 @@
 
     <div class="footer-actions">
       <button class="btn" onclick="window.print()">Print / Export</button>
-      <button class="btn danger" id="resetTodayBtn">Reset Today's Counts</button>
+      <button class="btn danger" id="resetTodayBtn">Reset Today's Logs</button>
     </div>
   </div>
 
   <div class="toast" id="toast">Saved!</div>
 
   <script>
-    const STORAGE_KEY = 'adhd_cleaning_wellness_v1';
-    const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const STORAGE_KEY = 'adhd_cleaning_wellness_v2';
+    const CLEAN_GOAL_MINS = 60;
+    const SUN_GOAL_MINS = 15;
     const MON_FIRST = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
     const DEFAULT_TASKS = [
       // Puppy & Sunlight
-      { id: 'sun-am', title: 'Morning dog walk & sunlight', cat: 'sun', mins: 30, note: 'Outdoor vitamin D + energy burn' },
-      { id: 'sun-pm', title: 'Evening dog walk & sunlight', cat: 'sun', mins: 30, note: 'Wind down outside' },
-      { id: 'sun-potty', title: 'Quick patio / potty break outside', cat: 'sun', mins: 10, note: 'Bonus fresh air' },
+      { id: 'sun-am', title: 'Morning dog walk & sunlight', cat: 'sun', mins: 15, note: 'Outdoor vitamin D + energy burn' },
+      { id: 'sun-pm', title: 'Evening dog walk & sunlight', cat: 'sun', mins: 15, note: 'Wind down outside' },
+      { id: 'sun-potty', title: 'Quick patio / potty break outside', cat: 'sun', mins: 5, note: 'Bonus fresh air' },
       // Daily Habits
       { id: 'd-dishes', title: 'Dishes / load or unload dishwasher', cat: 'daily', mins: 10, note: 'Keep sink clear' },
       { id: 'd-counters', title: 'Wipe kitchen counters & stove', cat: 'daily', mins: 5, note: 'Quick reset after cooking' },
@@ -767,7 +817,7 @@
       { id: 'd-bed', title: 'Make bed & open blinds', cat: 'daily', mins: 3, note: 'Instant room reset' },
       { id: 'd-tidy', title: '5-minute floor & table pickup', cat: 'daily', mins: 5, note: 'Put away stray items' },
       { id: 'd-petbowl', title: 'Wash puppy water & food bowls', cat: 'daily', mins: 4, note: 'Fresh water refill' },
-      { id: 'd-laundry', title: 'One laundry step (wash / dry / fold)', cat: 'daily', mins: 10, note: 'Partial credit counts' },
+      { id: 'd-laundry', title: 'Laundry (load / wash / dry / fold)', cat: 'daily', mins: 10, note: 'Add 5m, then 10m = 15m total' },
       // Deep Clean / Bonus
       { id: 'b-shower', title: 'Scrub shower / tub & glass', cat: 'bonus', mins: 20, note: 'High-impact bathroom win' },
       { id: 'b-toilet', title: 'Clean toilet (bowl, seat, base)', cat: 'bonus', mins: 10, note: 'Quick sanitize' },
@@ -807,7 +857,8 @@
       } catch (e) {}
       return {
         tasks: DEFAULT_TASKS,
-        logs: {}, // { 'YYYY-MM-DD': { taskId: count } }
+        // logs[dateKey][taskId] = { sessions: number, mins: number }
+        logs: {},
         wins: '',
         refs: { trash: '', recycle: '', filter: '', detergent: '' }
       };
@@ -828,27 +879,44 @@
       showToast._timer = setTimeout(() => t.classList.remove('show'), 1800);
     }
 
-    function getCount(dateKey, taskId) {
-      return (state.logs[dateKey] && state.logs[dateKey][taskId]) || 0;
+    function getEntry(dateKey, taskId) {
+      const raw = state.logs[dateKey] && state.logs[dateKey][taskId];
+      if (!raw) return { sessions: 0, mins: 0 };
+      if (typeof raw === 'number') return { sessions: raw, mins: 0 };
+      return { sessions: raw.sessions || 0, mins: raw.mins || 0 };
     }
 
-    function setCount(taskId, delta) {
+    function addMinutes(taskId, deltaMins, deltaSessions = 1) {
       const today = getTodayKey();
       if (!state.logs[today]) state.logs[today] = {};
-      const next = Math.max(0, getCount(today, taskId) + delta);
-      state.logs[today][taskId] = next;
+      const cur = getEntry(today, taskId);
+      const nextMins = Math.max(0, cur.mins + deltaMins);
+      const nextSessions = nextMins === 0 ? 0 : Math.max(0, cur.sessions + deltaSessions);
+      state.logs[today][taskId] = { sessions: nextSessions, mins: nextMins };
       saveState();
       renderAll();
-      if (delta > 0) showToast('Logged! +' + (state.tasks.find(t => t.id === taskId)?.mins || 0) + ' min');
+      if (deltaMins > 0) showToast(`Logged +${deltaMins} min (Total: ${nextMins} min)`);
     }
 
-    function updateTaskMins(taskId, newMins) {
+    function logCustomMinutes(taskId) {
+      const input = document.getElementById(`log-mins-${taskId}`);
+      const mins = parseInt(input.value, 10);
+      if (!mins || mins <= 0) return;
+      addMinutes(taskId, mins, 1);
+      input.value = '';
+    }
+
+    function stepPresetMinutes(taskId, direction) {
+      const task = state.tasks.find(t => t.id === taskId);
+      const step = task ? task.mins : 5;
+      addMinutes(taskId, direction * step, direction);
+    }
+
+    function updateDefaultMins(taskId, newMins) {
       const t = state.tasks.find(x => x.id === taskId);
       if (t) {
         t.mins = Math.max(1, parseInt(newMins, 10) || 1);
         saveState();
-        renderSummary();
-        renderWeeklyCharts();
       }
     }
 
@@ -856,10 +924,10 @@
       let cleanMins = 0;
       let sunMins = 0;
       state.tasks.forEach(t => {
-        const count = getCount(dateKey, t.id);
-        if (count > 0) {
-          if (t.cat === 'sun') sunMins += count * t.mins;
-          else cleanMins += count * t.mins;
+        const entry = getEntry(dateKey, t.id);
+        if (entry.mins > 0) {
+          if (t.cat === 'sun') sunMins += entry.mins;
+          else cleanMins += entry.mins;
         }
       });
       return { cleanMins, sunMins };
@@ -868,10 +936,12 @@
     function renderSummary() {
       const today = getTodayKey();
       const { cleanMins, sunMins } = calcDayTotals(today);
+      document.getElementById('cleanGoalText').textContent = `Goal: ${CLEAN_GOAL_MINS} min`;
+      document.getElementById('sunGoalText').textContent = `Goal: ${SUN_GOAL_MINS} min`;
       document.getElementById('cleanMinsTotal').textContent = cleanMins;
       document.getElementById('sunMinsTotal').textContent = sunMins;
-      document.getElementById('cleanBar').style.width = Math.min(100, (cleanMins / 45) * 100) + '%';
-      document.getElementById('sunBar').style.width = Math.min(100, (sunMins / 60) * 100) + '%';
+      document.getElementById('cleanBar').style.width = Math.min(100, (cleanMins / CLEAN_GOAL_MINS) * 100) + '%';
+      document.getElementById('sunBar').style.width = Math.min(100, (sunMins / SUN_GOAL_MINS) * 100) + '%';
     }
 
     function renderTaskList(cat, elId) {
@@ -879,22 +949,29 @@
       const today = getTodayKey();
       const items = state.tasks.filter(t => t.cat === cat);
       container.innerHTML = items.map(t => {
-        const count = getCount(today, t.id);
-        const totalMins = count * t.mins;
+        const entry = getEntry(today, t.id);
         const isSun = cat === 'sun';
         return `
-          <div class="task-card ${isSun ? 'sun-card' : ''} ${count > 0 ? 'done' : ''}">
+          <div class="task-card ${isSun ? 'sun-card' : ''} ${entry.mins > 0 ? 'done' : ''}">
             <div class="task-info">
               <div class="task-title">${t.title}</div>
               <div class="task-meta">
-                <label>Est: <input class="min-input" type="number" min="1" value="${t.mins}" onchange="updateTaskMins('${t.id}', this.value)"> min</label>
-                ${count > 0 ? `<span class="count-badge">${totalMins} min logged (${count}x)</span>` : `<span>${t.note || ''}</span>`}
+                <label>Quick step: <input class="min-input" type="number" min="1" value="${t.mins}" onchange="updateDefaultMins('${t.id}', this.value)"> min</label>
+                ${entry.mins > 0
+                  ? `<span class="count-badge">${entry.mins} min total (${entry.sessions}x)</span>`
+                  : `<span>${t.note || ''}</span>`}
               </div>
             </div>
-            <div class="stepper">
-              <button class="step-btn" onclick="setCount('${t.id}', -1)" aria-label="Decrease">−</button>
-              <div class="step-count">${count}</div>
-              <button class="step-btn plus" onclick="setCount('${t.id}', 1)" aria-label="Increase">+</button>
+            <div class="controls-group">
+              <div class="log-custom-wrap">
+                <input id="log-mins-${t.id}" class="log-mins-input" type="number" min="1" placeholder="+min" onkeydown="if(event.key==='Enter') logCustomMinutes('${t.id}')" />
+                <button class="log-btn" onclick="logCustomMinutes('${t.id}')">Log</button>
+              </div>
+              <div class="stepper">
+                <button class="step-btn" onclick="stepPresetMinutes('${t.id}', -1)" aria-label="Remove quick minutes">−</button>
+                <div class="step-count">${entry.mins}m</div>
+                <button class="step-btn plus" onclick="stepPresetMinutes('${t.id}', 1)" aria-label="Add quick minutes">+</button>
+              </div>
             </div>
           </div>
         `;
@@ -903,7 +980,7 @@
 
     function getCurrentWeekDates() {
       const now = new Date();
-      const day = now.getDay(); // 0=Sun
+      const day = now.getDay();
       const diffToMon = day === 0 ? -6 : 1 - day;
       const monday = new Date(now);
       monday.setDate(now.getDate() + diffToMon);
@@ -925,8 +1002,8 @@
         return { ...d, ...totals };
       });
 
-      const maxClean = Math.max(45, ...rows.map(r => r.cleanMins));
-      const maxSun = Math.max(60, ...rows.map(r => r.sunMins));
+      const maxClean = Math.max(CLEAN_GOAL_MINS, ...rows.map(r => r.cleanMins));
+      const maxSun = Math.max(SUN_GOAL_MINS, ...rows.map(r => r.sunMins));
 
       document.getElementById('weekCleanSum').textContent = `${totalClean} min total`;
       document.getElementById('weekSunSum').textContent = `${totalSun} min total`;
@@ -1007,7 +1084,7 @@
 
     // Reset Today
     document.getElementById('resetTodayBtn').addEventListener('click', () => {
-      if (confirm("Reset all of today's logged counts to 0?")) {
+      if (confirm("Reset all of today's logged minutes to 0?")) {
         delete state.logs[getTodayKey()];
         saveState();
         renderAll();
