@@ -20,6 +20,8 @@
       --accent-soft: rgba(230, 81, 27, 0.16);
       --sun: #f28c28;
       --sun-soft: rgba(242, 140, 40, 0.16);
+      --craft: #4da3c7;
+      --craft-soft: rgba(77, 163, 199, 0.16);
       --danger: #ff7b72;
       --radius: 14px;
       --shadow: 0 6px 20px rgba(3, 8, 18, 0.35);
@@ -140,13 +142,8 @@
       transition: width 0.3s ease;
     }
 
-    .progress-fill.clean {
-      background: var(--accent);
-    }
-
-    .progress-fill.sun {
-      background: var(--sun);
-    }
+    .progress-fill.clean { background: var(--accent); }
+    .progress-fill.sun { background: var(--sun); }
 
     /* Collapsible ADHD Tips */
     details.tips-drawer {
@@ -168,19 +165,9 @@
       align-items: center;
     }
 
-    details.tips-drawer summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.tips-drawer ul {
-      margin-top: 10px;
-      padding-left: 18px;
-      color: var(--text);
-    }
-
-    details.tips-drawer li {
-      margin-bottom: 4px;
-    }
+    details.tips-drawer summary::-webkit-details-marker { display: none; }
+    details.tips-drawer ul { margin-top: 10px; padding-left: 18px; color: var(--text); }
+    details.tips-drawer li { margin-bottom: 4px; }
 
     /* Tabs */
     .tabs {
@@ -200,9 +187,9 @@
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
@@ -215,13 +202,8 @@
       box-shadow: 0 2px 8px rgba(230, 81, 27, 0.35);
     }
 
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
     /* Section Headings */
     .section-header {
@@ -229,21 +211,13 @@
       justify-content: space-between;
       align-items: baseline;
       margin: 22px 0 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .section-header:first-child {
-      margin-top: 0;
-    }
-
-    .section-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .section-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+    .section-header:first-child { margin-top: 0; }
+    .section-title { font-size: 1rem; font-weight: 700; }
+    .section-sub { font-size: 0.8rem; color: var(--text-muted); }
 
     /* Task Cards */
     .task-list {
@@ -265,26 +239,12 @@
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .task-card.done {
-      border-color: var(--accent);
-      background: #162849;
-    }
+    .task-card.done { border-color: var(--accent); background: #162849; }
+    .task-card.sun-card.done { border-color: var(--sun); background: #1c2942; }
+    .task-card.craft-card.done { border-color: var(--craft); background: #132c44; }
 
-    .task-card.sun-card.done {
-      border-color: var(--sun);
-      background: #1c2942;
-    }
-
-    .task-info {
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .task-title {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text);
-    }
+    .task-info { flex: 1; min-width: 210px; }
+    .task-title { font-size: 0.94rem; font-weight: 600; color: var(--text); }
 
     .task-meta {
       font-size: 0.78rem;
@@ -308,14 +268,9 @@
       background: var(--surface-subtle);
     }
 
-    .count-badge {
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .sun-card .count-badge {
-      color: var(--sun);
-    }
+    .count-badge { font-weight: 600; color: var(--accent); }
+    .sun-card .count-badge { color: var(--sun); }
+    .craft-card .count-badge { color: var(--craft); }
 
     /* Controls */
     .controls-group {
@@ -326,11 +281,7 @@
       flex-wrap: wrap;
     }
 
-    .log-custom-wrap {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .log-custom-wrap { display: flex; align-items: center; gap: 4px; }
 
     .log-mins-input {
       width: 56px;
@@ -354,19 +305,11 @@
       padding: 6px 9px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .log-btn:hover {
-      border-color: var(--accent);
-      color: #ffffff;
-    }
+    .log-btn:hover { border-color: var(--accent); color: #ffffff; }
 
-    .stepper {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .stepper { display: flex; align-items: center; gap: 5px; }
 
     .step-btn {
       width: 30px;
@@ -381,12 +324,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
     }
 
-    .step-btn:hover {
-      background: #233b66;
-    }
+    .step-btn:hover { background: #233b66; }
 
     .step-btn.plus {
       background: var(--accent-soft);
@@ -400,14 +340,15 @@
       color: var(--sun);
     }
 
-    .step-count {
-      min-width: 22px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.9rem;
+    .craft-card .step-btn.plus {
+      background: var(--craft-soft);
+      border-color: rgba(77, 163, 199, 0.5);
+      color: var(--craft);
     }
 
-    /* Weekly Heatmap */
+    .step-count { min-width: 28px; text-align: center; font-weight: 700; font-size: 0.9rem; }
+
+    /* Cards & Charts */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -425,12 +366,7 @@
       text-align: center;
     }
 
-    .day-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
+    .day-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 
     .day-bar-wrap {
       width: 100%;
@@ -442,34 +378,108 @@
       overflow: hidden;
     }
 
-    .day-bar {
-      width: 100%;
-      border-radius: 6px 6px 0 0;
-      transition: height 0.3s ease;
-    }
-
+    .day-bar { width: 100%; border-radius: 6px 6px 0 0; transition: height 0.3s ease; }
     .day-bar.clean { background: var(--accent); }
     .day-bar.sun { background: var(--sun); }
 
-    .day-label {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-muted);
+    .day-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+    .day-mins { font-size: 0.7rem; color: var(--text); font-weight: 600; }
+
+    /* To-Do List */
+    .todo-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    .day-mins {
-      font-size: 0.7rem;
-      color: var(--text);
-      font-weight: 600;
+    .todo-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
+
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .todo-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .todo-text { font-size: 0.92rem; font-weight: 500; word-break: break-word; }
+    .todo-text.completed { text-decoration: line-through; color: var(--text-muted); }
+
+    .pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pill.carried {
+      background: var(--sun-soft);
+      color: var(--sun);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover { color: var(--danger); border-color: var(--danger); }
 
     /* Pomodoro */
+    .pomo-config {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .pomo-config label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pomo-config input, .pomo-config select {
+      width: 72px;
+      min-width: 0;
+      padding: 5px 7px;
+      font-size: 0.82rem;
+    }
+
     .pomo-display {
       font-size: 3rem;
       font-weight: 700;
       text-align: center;
       letter-spacing: -0.03em;
-      margin: 12px 0;
+      margin: 10px 0;
       font-variant-numeric: tabular-nums;
     }
 
@@ -478,25 +488,22 @@
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 9px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .btn:hover {
-      background: #233b66;
-    }
+    .btn:hover { background: #233b66; }
 
     .btn.primary {
       background: var(--accent);
@@ -504,21 +511,9 @@
       color: #fff;
     }
 
-    .btn.primary:hover {
-      opacity: 0.92;
-    }
+    .add-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
-    /* Add Task Form */
-    .add-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .text-input, select {
-      flex: 1;
-      min-width: 140px;
+    .text-input, select, textarea {
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
@@ -528,37 +523,12 @@
       font-size: 0.86rem;
     }
 
-    textarea {
-      width: 100%;
-      min-height: 90px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      resize: vertical;
-    }
+    .text-input, select { flex: 1; min-width: 130px; }
+    textarea { width: 100%; min-height: 90px; resize: vertical; }
 
-    .ref-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 500px) {
-      .ref-grid { grid-template-columns: 1fr; }
-    }
-
-    .ref-field label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
+    .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 500px) { .ref-grid { grid-template-columns: 1fr; } }
+    .ref-field label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
     .ref-field input {
       width: 100%;
       border: 1px solid var(--border);
@@ -570,7 +540,6 @@
       font-size: 0.86rem;
     }
 
-    /* Footer Actions */
     .footer-actions {
       display: flex;
       justify-content: space-between;
@@ -603,10 +572,7 @@
       z-index: 100;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -614,7 +580,7 @@
     <header>
       <div>
         <h1>Daily Focus &amp; Wellness</h1>
-        <p class="subtitle">Cumulative minutes &amp; sunlight tracker — dark mode, data saves automatically.</p>
+        <p class="subtitle">Cumulative minutes, self-improvement, to-dos, and sunlight — dark mode.</p>
       </div>
       <div class="date-badge" id="todayLabel"></div>
     </header>
@@ -623,7 +589,7 @@
     <div class="summary-grid">
       <div class="stat-card">
         <div class="stat-label">
-          <span>Cleaning Time Today</span>
+          <span>Cleaning &amp; Focus Time</span>
           <span id="cleanGoalText">Goal: 60 min</span>
         </div>
         <div class="stat-value"><span id="cleanMinsTotal" style="font-size:1.75rem;color:var(--text);font-weight:700;">0</span> <span>min</span></div>
@@ -653,15 +619,16 @@
       <ul>
         <li>Partial credit counts — 5 minutes of laundry plus 10 more is still 15 real minutes.</li>
         <li>Low-energy day? Pick just <strong>one</strong> task from today’s list.</li>
-        <li>Set a 10-minute timer. Stop when it rings — no guilt.</li>
-        <li>Body doubling helps — put on a show, podcast, or call a friend while you clean.</li>
-        <li>Skipped a day? Don’t double up — just pick back up on today’s tasks.</li>
+        <li>Use the customizable Pomodoro timer in <strong>Timer &amp; Notes</strong> and stop when it rings.</li>
+        <li>Incomplete to-dos can be carried over with one click instead of starting from scratch.</li>
       </ul>
     </details>
 
     <!-- Navigation Tabs -->
     <div class="tabs">
       <button class="tab-btn active" data-tab="today">Today</button>
+      <button class="tab-btn" data-tab="growth">Daily Self-Improvement &amp; Growth</button>
+      <button class="tab-btn" data-tab="todos">To-Dos &amp; Log</button>
       <button class="tab-btn" data-tab="weekly">Weekly &amp; Sun</button>
       <button class="tab-btn" data-tab="deep">Monthly &amp; Seasonal</button>
       <button class="tab-btn" data-tab="tools">Timer &amp; Notes</button>
@@ -688,12 +655,13 @@
       <div class="task-list" id="list-bonus"></div>
 
       <div class="card" style="margin-top:16px;">
-        <div class="stat-label" style="margin-bottom:8px;">Add a Custom Task</div>
+        <div class="stat-label" style="margin-bottom:8px;">Add a Recurring Task</div>
         <div class="add-row">
           <input type="text" id="newTaskTitle" class="text-input" placeholder="e.g. Clean microwave" />
           <input type="number" id="newTaskMins" class="text-input" style="max-width:90px;" min="1" value="10" placeholder="Min" />
-          <select id="newTaskCat" style="max-width:140px;">
+          <select id="newTaskCat" style="max-width:210px;">
             <option value="daily">Daily Habit</option>
+            <option value="craft">Daily Self-Improvement &amp; Growth</option>
             <option value="bonus">Bonus / Deep</option>
             <option value="sun">Puppy / Sun</option>
           </select>
@@ -702,11 +670,55 @@
       </div>
     </section>
 
+    <!-- TAB: DAILY SELF-IMPROVEMENT & GROWTH -->
+    <section class="tab-panel" id="tab-growth">
+      <div class="section-header">
+        <h2 class="section-title">Daily Self-Improvement &amp; Growth</h2>
+        <span class="section-sub">Language fluency, grounding, writing &amp; production</span>
+      </div>
+      <div class="task-list" id="list-craft"></div>
+    </section>
+
+    <!-- TAB: SEARCHABLE TO-DOS & HISTORY -->
+    <section class="tab-panel" id="tab-todos">
+      <div class="card">
+        <div class="section-header" style="margin-top:0;">
+          <h2 class="section-title">Daily To-Dos (Non-Cleaning)</h2>
+          <button class="btn" id="carryOverBtn">Carry Over Incomplete</button>
+        </div>
+        <div class="todo-toolbar">
+          <input type="search" id="todoSearch" class="text-input" placeholder="Search to-dos or completed history..." />
+          <select id="todoFilter" style="max-width:150px;">
+            <option value="all">All items</option>
+            <option value="open">Open only</option>
+            <option value="done">Completed</option>
+          </select>
+        </div>
+        <div class="add-row">
+          <input type="text" id="newTodoText" class="text-input" placeholder="Add a personal errand, call, or task..." />
+          <input type="number" id="newTodoMins" class="text-input" style="max-width:90px;" min="0" placeholder="Min" />
+          <button class="btn primary" id="addTodoBtn">Add To-Do</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Active To-Dos</h2>
+        <span class="section-sub" id="openTodoCount">0 open</span>
+      </div>
+      <div class="task-list" id="list-todos-open"></div>
+
+      <div class="section-header">
+        <h2 class="section-title">Completed History</h2>
+        <span class="section-sub">Saved across days for remembrance</span>
+      </div>
+      <div class="task-list" id="list-todos-history"></div>
+    </section>
+
     <!-- TAB: WEEKLY & SUN -->
     <section class="tab-panel" id="tab-weekly">
       <div class="card">
         <div class="section-header" style="margin-top:0;">
-          <h2 class="section-title">Weekly Cleaning Minutes</h2>
+          <h2 class="section-title">Weekly Cleaning &amp; Focus Minutes</h2>
           <span class="section-sub" id="weekCleanSum">0 min total</span>
         </div>
         <div class="week-grid" id="weekCleanChart"></div>
@@ -746,15 +758,25 @@
     <section class="tab-panel" id="tab-tools">
       <div class="card">
         <div class="section-header" style="margin-top:0;">
-          <h2 class="section-title">Pomodoro Focus Timer</h2>
+          <h2 class="section-title">Customizable Pomodoro Timer</h2>
           <span class="section-sub" id="pomoModeLabel">WORK</span>
+        </div>
+        <div class="pomo-config">
+          <label>Work (min) <input type="number" id="pomoWorkMin" min="1" max="180" value="25" /></label>
+          <label>Break (min) <input type="number" id="pomoBreakMin" min="1" max="60" value="5" /></label>
+          <label>Mode
+            <select id="pomoLoopMode" style="width:110px;">
+              <option value="loop">Loop</option>
+              <option value="single">Single</option>
+            </select>
+          </label>
         </div>
         <div class="pomo-display" id="pomoDisplay">25:00</div>
         <div class="pomo-controls">
           <button class="btn primary" id="pomoStartBtn">Start</button>
           <button class="btn" id="pomoPauseBtn">Pause</button>
           <button class="btn" id="pomoResetBtn">Reset</button>
-          <button class="btn" id="pomoSwitchBtn">Switch Break (5m)</button>
+          <button class="btn" id="pomoSwitchBtn">Switch Break</button>
         </div>
       </div>
 
@@ -800,7 +822,7 @@
   <div class="toast" id="toast">Saved!</div>
 
   <script>
-    const STORAGE_KEY = 'adhd_cleaning_wellness_v2';
+    const STORAGE_KEY = 'adhd_cleaning_wellness_v3';
     const CLEAN_GOAL_MINS = 60;
     const SUN_GOAL_MINS = 15;
     const MON_FIRST = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -810,6 +832,11 @@
       { id: 'sun-am', title: 'Morning dog walk & sunlight', cat: 'sun', mins: 15, note: 'Outdoor vitamin D + energy burn' },
       { id: 'sun-pm', title: 'Evening dog walk & sunlight', cat: 'sun', mins: 15, note: 'Wind down outside' },
       { id: 'sun-potty', title: 'Quick patio / potty break outside', cat: 'sun', mins: 5, note: 'Bonus fresh air' },
+      // Daily Self-Improvement & Growth
+      { id: 'c-spanish', title: 'Daily Spanish lesson', cat: 'craft', mins: 10, note: 'Language fluency & cognitive reps' },
+      { id: 'c-bible', title: 'Bible verse', cat: 'craft', mins: 5, note: 'Grounding, reflection & character' },
+      { id: 'c-verse', title: 'Write a verse', cat: 'craft', mins: 20, note: 'Creative output & voice' },
+      { id: 'c-beat', title: 'Make a beat', cat: 'craft', mins: 30, note: 'Arrangement & technical mastery' },
       // Daily Habits
       { id: 'd-dishes', title: 'Dishes / load or unload dishwasher', cat: 'daily', mins: 10, note: 'Keep sink clear' },
       { id: 'd-counters', title: 'Wipe kitchen counters & stove', cat: 'daily', mins: 5, note: 'Quick reset after cooking' },
@@ -857,8 +884,10 @@
       } catch (e) {}
       return {
         tasks: DEFAULT_TASKS,
-        // logs[dateKey][taskId] = { sessions: number, mins: number }
         logs: {},
+        todos: [],
+        history: [],
+        pomo: { workMin: 25, breakMin: 5, loop: true },
         wins: '',
         refs: { trash: '', recycle: '', filter: '', detergent: '' }
       };
@@ -866,6 +895,9 @@
 
     let state = loadState();
     if (!state.tasks || !state.tasks.length) state.tasks = DEFAULT_TASKS;
+    if (!Array.isArray(state.todos)) state.todos = [];
+    if (!Array.isArray(state.history)) state.history = [];
+    if (!state.pomo) state.pomo = { workMin: 25, breakMin: 5, loop: true };
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -930,6 +962,9 @@
           else cleanMins += entry.mins;
         }
       });
+      state.history.forEach(h => {
+        if (h.completedDate === dateKey && h.mins > 0) cleanMins += h.mins;
+      });
       return { cleanMins, sunMins };
     }
 
@@ -950,9 +985,9 @@
       const items = state.tasks.filter(t => t.cat === cat);
       container.innerHTML = items.map(t => {
         const entry = getEntry(today, t.id);
-        const isSun = cat === 'sun';
+        const cardClass = cat === 'sun' ? 'sun-card' : cat === 'craft' ? 'craft-card' : '';
         return `
-          <div class="task-card ${isSun ? 'sun-card' : ''} ${entry.mins > 0 ? 'done' : ''}">
+          <div class="task-card ${cardClass} ${entry.mins > 0 ? 'done' : ''}">
             <div class="task-info">
               <div class="task-title">${t.title}</div>
               <div class="task-meta">
@@ -976,6 +1011,121 @@
           </div>
         `;
       }).join('');
+    }
+
+    // To-Dos & History
+    function addTodo() {
+      const input = document.getElementById('newTodoText');
+      const minsInput = document.getElementById('newTodoMins');
+      const text = input.value.trim();
+      if (!text) return;
+      const mins = Math.max(0, parseInt(minsInput.value, 10) || 0);
+      state.todos.unshift({
+        id: 'todo-' + Date.now(),
+        text,
+        mins,
+        createdDate: getTodayKey(),
+        carried: false
+      });
+      input.value = '';
+      minsInput.value = '';
+      saveState();
+      renderTodos();
+      showToast('To-do added');
+    }
+
+    function completeTodo(id) {
+      const idx = state.todos.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      const item = state.todos[idx];
+      state.todos.splice(idx, 1);
+      state.history.unshift({
+        ...item,
+        completedDate: getTodayKey()
+      });
+      saveState();
+      renderAll();
+      showToast('Completed & saved to history');
+    }
+
+    function restoreTodo(id) {
+      const idx = state.history.findIndex(h => h.id === id);
+      if (idx === -1) return;
+      const item = state.history[idx];
+      state.history.splice(idx, 1);
+      state.todos.unshift({
+        id: item.id,
+        text: item.text,
+        mins: item.mins || 0,
+        createdDate: item.createdDate || getTodayKey(),
+        carried: true
+      });
+      saveState();
+      renderAll();
+      showToast('Moved back to open to-dos');
+    }
+
+    function deleteTodo(id) {
+      state.todos = state.todos.filter(t => t.id !== id);
+      saveState();
+      renderTodos();
+    }
+
+    function carryOverIncomplete() {
+      const today = getTodayKey();
+      let count = 0;
+      state.todos.forEach(t => {
+        if (t.createdDate !== today && !t.carried) {
+          t.carried = true;
+          count++;
+        }
+      });
+      saveState();
+      renderTodos();
+      showToast(count ? `Marked ${count} carried-over item(s)` : 'All open items already active');
+    }
+
+    function renderTodos() {
+      const q = (document.getElementById('todoSearch').value || '').trim().toLowerCase();
+      const filter = document.getElementById('todoFilter').value;
+
+      const openItems = state.todos.filter(t => !q || t.text.toLowerCase().includes(q));
+      const histItems = state.history.filter(h =>
+        !q || h.text.toLowerCase().includes(q) || (h.completedDate || '').includes(q)
+      );
+
+      document.getElementById('openTodoCount').textContent = `${openItems.length} open`;
+
+      const openEl = document.getElementById('list-todos-open');
+      openEl.style.display = filter === 'done' ? 'none' : 'flex';
+      openEl.innerHTML = openItems.length
+        ? openItems.map(t => `
+            <div class="todo-item">
+              <div class="todo-left">
+                <input type="checkbox" class="todo-check" onchange="completeTodo('${t.id}')" />
+                <span class="todo-text">${t.text}</span>
+                ${t.carried ? '<span class="pill carried">Carried over</span>' : ''}
+                ${t.mins ? `<span class="pill">${t.mins}m</span>` : ''}
+              </div>
+              <button class="icon-btn" onclick="deleteTodo('${t.id}')">Remove</button>
+            </div>
+          `).join('')
+        : '<div class="section-sub">No open to-dos match.</div>';
+
+      const histEl = document.getElementById('list-todos-history');
+      histEl.style.display = filter === 'open' ? 'none' : 'flex';
+      histEl.innerHTML = histItems.length
+        ? histItems.slice(0, 40).map(h => `
+            <div class="todo-item">
+              <div class="todo-left">
+                <span class="todo-text completed">${h.text}</span>
+                <span class="pill">${h.completedDate || ''}</span>
+                ${h.mins ? `<span class="pill">${h.mins}m</span>` : ''}
+              </div>
+              <button class="icon-btn" onclick="restoreTodo('${h.id}')">Reopen</button>
+            </div>
+          `).join('')
+        : '<div class="section-sub">Completed items will show up here.</div>';
     }
 
     function getCurrentWeekDates() {
@@ -1010,9 +1160,7 @@
 
       document.getElementById('weekCleanChart').innerHTML = rows.map(r => `
         <div class="day-col">
-          <div class="day-bar-wrap">
-            <div class="day-bar clean" style="height:${Math.round((r.cleanMins / maxClean) * 100)}%"></div>
-          </div>
+          <div class="day-bar-wrap"><div class="day-bar clean" style="height:${Math.round((r.cleanMins / maxClean) * 100)}%"></div></div>
           <div class="day-label">${r.label}</div>
           <div class="day-mins">${r.cleanMins}m</div>
         </div>
@@ -1020,9 +1168,7 @@
 
       document.getElementById('weekSunChart').innerHTML = rows.map(r => `
         <div class="day-col">
-          <div class="day-bar-wrap">
-            <div class="day-bar sun" style="height:${Math.round((r.sunMins / maxSun) * 100)}%"></div>
-          </div>
+          <div class="day-bar-wrap"><div class="day-bar sun" style="height:${Math.round((r.sunMins / maxSun) * 100)}%"></div></div>
           <div class="day-label">${r.label}</div>
           <div class="day-mins">${r.sunMins}m</div>
         </div>
@@ -1032,12 +1178,14 @@
     function renderAll() {
       renderSummary();
       renderTaskList('sun', 'list-sun');
+      renderTaskList('craft', 'list-craft');
       renderTaskList('daily', 'list-daily');
       renderTaskList('bonus', 'list-bonus');
       renderTaskList('weekly', 'list-weekly');
       renderTaskList('monthly', 'list-monthly');
       renderTaskList('seasonal', 'list-seasonal');
       renderWeeklyCharts();
+      renderTodos();
     }
 
     // Tabs
@@ -1050,7 +1198,7 @@
       });
     });
 
-    // Add Custom Task
+    // Add Recurring Task
     document.getElementById('addTaskBtn').addEventListener('click', () => {
       const title = document.getElementById('newTaskTitle').value.trim();
       const mins = Math.max(1, parseInt(document.getElementById('newTaskMins').value, 10) || 10);
@@ -1063,13 +1211,17 @@
       showToast('Task added');
     });
 
+    // To-Do events
+    document.getElementById('addTodoBtn').addEventListener('click', addTodo);
+    document.getElementById('newTodoText').addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
+    document.getElementById('todoSearch').addEventListener('input', renderTodos);
+    document.getElementById('todoFilter').addEventListener('change', renderTodos);
+    document.getElementById('carryOverBtn').addEventListener('click', carryOverIncomplete);
+
     // Wins & Reference fields
     const winsEl = document.getElementById('winsLog');
     winsEl.value = state.wins || '';
-    winsEl.addEventListener('input', () => {
-      state.wins = winsEl.value;
-      saveState();
-    });
+    winsEl.addEventListener('input', () => { state.wins = winsEl.value; saveState(); });
 
     ['Trash', 'Recycle', 'Filter', 'Detergent'].forEach(name => {
       const key = name.toLowerCase();
@@ -1092,9 +1244,16 @@
       }
     });
 
-    // Pomodoro Timer
-    let pomoSeconds = 25 * 60;
+    // Customizable Pomodoro Timer
+    const workInput = document.getElementById('pomoWorkMin');
+    const breakInput = document.getElementById('pomoBreakMin');
+    const loopSelect = document.getElementById('pomoLoopMode');
+    workInput.value = state.pomo.workMin || 25;
+    breakInput.value = state.pomo.breakMin || 5;
+    loopSelect.value = state.pomo.loop ? 'loop' : 'single';
+
     let pomoIsBreak = false;
+    let pomoSeconds = (parseInt(workInput.value, 10) || 25) * 60;
     let pomoTimer = null;
 
     function updatePomoUI() {
@@ -1102,19 +1261,53 @@
       const s = String(pomoSeconds % 60).padStart(2, '0');
       document.getElementById('pomoDisplay').textContent = `${m}:${s}`;
       document.getElementById('pomoModeLabel').textContent = pomoIsBreak ? 'BREAK' : 'WORK';
-      document.getElementById('pomoSwitchBtn').textContent = pomoIsBreak ? 'Switch Work (25m)' : 'Switch Break (5m)';
+      document.getElementById('pomoSwitchBtn').textContent = pomoIsBreak ? 'Switch Work' : 'Switch Break';
+    }
+
+    function savePomoConfigAndReset() {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      state.pomo = {
+        workMin: Math.max(1, parseInt(workInput.value, 10) || 25),
+        breakMin: Math.max(1, parseInt(breakInput.value, 10) || 5),
+        loop: loopSelect.value === 'loop'
+      };
+      saveState();
+      pomoSeconds = (pomoIsBreak ? state.pomo.breakMin : state.pomo.workMin) * 60;
+      updatePomoUI();
+    }
+
+    workInput.addEventListener('change', savePomoConfigAndReset);
+    breakInput.addEventListener('change', savePomoConfigAndReset);
+    loopSelect.addEventListener('change', savePomoConfigAndReset);
+
+    function notifySessionEnd(msg) {
+      showToast(msg);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('Daily Focus & Wellness', { body: msg });
+      }
     }
 
     document.getElementById('pomoStartBtn').addEventListener('click', () => {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
       if (pomoTimer) return;
       pomoTimer = setInterval(() => {
         if (pomoSeconds > 0) {
           pomoSeconds--;
           updatePomoUI();
         } else {
-          clearInterval(pomoTimer);
-          pomoTimer = null;
-          showToast(pomoIsBreak ? 'Break done!' : 'Work session done!');
+          const msg = pomoIsBreak ? 'Break done!' : 'Work session done!';
+          notifySessionEnd(msg);
+          if (state.pomo.loop) {
+            pomoIsBreak = !pomoIsBreak;
+            pomoSeconds = (pomoIsBreak ? state.pomo.breakMin : state.pomo.workMin) * 60;
+            updatePomoUI();
+          } else {
+            clearInterval(pomoTimer);
+            pomoTimer = null;
+          }
         }
       }, 1000);
     });
@@ -1124,18 +1317,13 @@
       pomoTimer = null;
     });
 
-    document.getElementById('pomoResetBtn').addEventListener('click', () => {
-      clearInterval(pomoTimer);
-      pomoTimer = null;
-      pomoSeconds = (pomoIsBreak ? 5 : 25) * 60;
-      updatePomoUI();
-    });
+    document.getElementById('pomoResetBtn').addEventListener('click', savePomoConfigAndReset);
 
     document.getElementById('pomoSwitchBtn').addEventListener('click', () => {
       clearInterval(pomoTimer);
       pomoTimer = null;
       pomoIsBreak = !pomoIsBreak;
-      pomoSeconds = (pomoIsBreak ? 5 : 25) * 60;
+      pomoSeconds = (pomoIsBreak ? state.pomo.breakMin : state.pomo.workMin) * 60;
       updatePomoUI();
     });
 
